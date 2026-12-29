@@ -85,7 +85,7 @@ class EcranMenu(Ecran):
         self.bouton_2.pack(padx=40, pady=2, expand=True)
 
         self.bouton_3 = self.graphique.creer_button(frame=self.root_frame, fonction=lambda: self.ouvrir_regle(),
-                                                    bg="#df7d10", activebackground="#674424", label="Régles",
+                                                    bg="#df7d10", activebackground="#674424", label="Règles",
                                                     font=("Verdana", 14), width=30, height=3)
         # self.bouton_3 = tk.Button(self.root_frame, text="Régles", cursor="hand2", command=self.ouvrir_regle,
         #                           bg="#df7d10", font=("Verdana", 14), width=30, height=3, compound=tk.LEFT,
@@ -94,7 +94,7 @@ class EcranMenu(Ecran):
 
         # Bouton pour quitter l'application
 
-        self.bouton_4 = self.graphique.creer_button(frame=self.root_frame, fonction=exit, bg="#df7d10",
+        self.bouton_4 = self.graphique.creer_button(frame=self.root_frame, fonction=self.fenetre_menu.destroy, bg="#df7d10",
                                                     activebackground="#674424", label="Quitter le jeu",
                                                     font=("Verdana", 14), width=30, height=3)
         # self.bouton_4 = tk.Button(self.root_frame, text="Quitter le jeu", cursor="hand2", command=exit,
@@ -117,10 +117,8 @@ class EcranMenu(Ecran):
         # Sois celui d'en haut sois celui du bas
         # self.niveau_window = Niveau(self.application)
 
-    # J'ai rajouté le regles_windows.run pour le demarrage
     def ouvrir_regle(self):
-        #     ReglesJeu(self.application.fenetre_principale)
-        pass
+        self.gestionnaire_etat_ecran.ecrans[EcranEtat.REFLE_JEU].ouvrir(self.fenetre_menu)
 
     # def update_interface(self):
     #     # Obtenez les textes appropriés pour la langue actuelle (self.langue)

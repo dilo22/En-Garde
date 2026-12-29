@@ -8,11 +8,18 @@ class ReglesJeu(Ecran):
     def __init__(self, graphique: GraphiqueInterface, gestionnaire_etat_ecran: GestionnaireEtatEcran) -> None:
         self.graphique = graphique
         self.gestionnaire_etat_ecran = gestionnaire_etat_ecran
-        self.parent = None
-        self.fenetre = tk.Toplevel(None)
+        self.fenetre = None
+
+    def ouvrir(self, parent):
+        if self.fenetre is not None and self.fenetre.winfo_exists():
+            self.fenetre.deiconify()
+            self.fenetre.lift()
+            return
+        self.fenetre = tk.Toplevel(parent)
+        self.fenetre.transient(parent)
         self.fenetre.title("Règles du jeu")
         self.fenetre.geometry("1000x500")
-        #self.fenetre.iconbitmap("images/icone.ico")
+        self.initialiser_interface()
 
     def initialiser_interface(self):
         self.ajouter_titre("Règles du jeu", "Helvetica", 18, "bold")
@@ -24,13 +31,15 @@ class ReglesJeu(Ecran):
 
         # Configurer la barre de défilement
         self.canvas.configure(yscrollcommand=scrollbar.set)
-        self.canvas.bind_all("<MouseWheel>", lambda event: self.canvas.yview_scroll(int(-1 * (event.delta / 120)), "units"))
+        self.fenetre.bind("<MouseWheel>", lambda event: self.canvas.yview_scroll(int(-1 * (event.delta / 120)), "units"))
 
         # Conteneur principal pour les règles
         self.regles_container = tk.Frame(self.canvas)
         self.regles_container.bind("<Configure>", lambda e: self.canvas.configure(scrollregion=self.canvas.bbox("all")))
 
-        self.canvas.create_window((0, 0), window=self.regles_container, anchor=tk.NW)
+        section = self.canvas.create_window((0, 0), window=self.regles_container, anchor=tk.NW)
+
+        self.canvas.bind("<Configure>", lambda e: self.canvas.itemconfigure(section, width=e.width))
 
         # Niveau 1 : Règles de base
         titre_niveau1 = "Niveau 1 : Règles de base (débutant)"
@@ -94,4 +103,5 @@ class ReglesJeu(Ecran):
 
         label_niveau = tk.Label(niveau, text=texte, justify="left")
         label_niveau.pack(anchor="w", padx=10, pady=5)
+        niveau.bind("<Configure>", lambda e: label_niveau.configure(wraplength=max(100, e.width-54)))
         return niveau

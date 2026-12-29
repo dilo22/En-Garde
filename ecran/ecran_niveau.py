@@ -8,7 +8,7 @@ class EcranSelectionNiveau(Ecran):
     def __init__(self, graphic: GraphiqueInterface, view_manager_etat: GestionnaireEtatEcran):
         super().__init__()
         self.graphic = graphic
-        self.view_selection_niveau = None
+        self.view_selection_niveau = "Choix du niveau"
         self.view_manager_etat = view_manager_etat
         self.fenetre_selection_niveau = None
 

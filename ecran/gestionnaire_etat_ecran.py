@@ -16,7 +16,6 @@ class GestionnaireEtatEcran:
         self.etat = etat
 
     def afficher_etat(self):
-        print(self.ecrans)
         view = self.ecrans.get(self.get_etat())
         view.initialiser_interface()
         view.afficher()
