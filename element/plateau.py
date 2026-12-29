@@ -13,7 +13,8 @@ class PlateauJeu:
         self.canvas = canvas
         self.type = type
 
-        self.create_piste(largeur, hauteur, top_margin, left_margin, taille_piste)
+        if canvas is not None:
+            self.create_piste(largeur, hauteur, top_margin, left_margin, taille_piste)
 
     def create_piste(self, largeur: int, hauteur: int, top_margin: int, left_margin: int, taille_piste: int) -> None:
         # Largeur d'une case
@@ -173,3 +174,4 @@ class PlateauJeu:
             if card_to_add == card.num:
                 carte_attaque_possible.append(card)
         return carte_attaque_possible
+
